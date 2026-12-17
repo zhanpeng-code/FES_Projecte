@@ -12,9 +12,13 @@ class GraphRenderer:
         self.canvas = canvas
         self.network = network
         self.camino = []
+        self.seleccion = None
 
     def set_camino(self, camino):
         self.camino = camino or []
+
+    def set_seleccion(self, node_id):
+        self.seleccion = node_id
 
     def dibujar(self):
         self.canvas.delete("all")
@@ -62,11 +66,12 @@ class GraphRenderer:
         for node_id, nodo in self.network.nodos.items():
             x, y = posiciones[node_id]
             en_ruta = any(n.node_id == node_id for n in self.camino)
-            fill = "#f59e0b" if en_ruta else "#2563eb"
+            seleccionado = node_id == self.seleccion
+            fill = "#f59e0b" if en_ruta else ("#0f766e" if seleccionado else "#2563eb")
             self.canvas.create_oval(
                 x - self.NODE_RADIUS, y - self.NODE_RADIUS,
                 x + self.NODE_RADIUS, y + self.NODE_RADIUS,
-                fill=fill, outline="#1e293b", width=1
+                fill=fill, outline="#0f172a" if seleccionado else "#1e293b", width=3 if seleccionado else 1
             )
             self.canvas.create_text(
                 x, y, text=node_id, fill="white",

@@ -5,18 +5,18 @@ class Toolbar(tk.Frame):
     def __init__(self, parent, actions):
         super().__init__(parent, bg="#e2e8f0", padx=8, pady=8)
         botones = [
-            ("Añadir nodo", "add_node"),
-            ("Eliminar nodo", "delete_node"),
-            ("Añadir conexion", "add_edge"),
-            ("Eliminar conexion", "delete_edge"),
+            ("↖ Seleccionar / mover", "select"),
+            ("＋ Añadir nodo", "add_node"),
+            ("↗ Conectar", "add_edge"),
+            ("⌫ Eliminar", "delete"),
+            ("◎ Elegir origen", "start"),
+            ("◎ Elegir destino", "end"),
             ("Calcular ruta", "route"),
             ("Guardar", "save"),
             ("Abrir", "open"),
             ("Limpiar", "clear"),
         ]
         for texto, clave in botones:
-            tk.Button(
-                self, text=texto, command=actions[clave],
-                relief="flat", padx=9, pady=6,
-                bg="#ffffff", activebackground="#dbeafe"
-            ).pack(side="left", padx=3)
+            tk.Button(self, text=texto, command=actions[clave], relief="flat",
+                      padx=7, pady=7, bg="#ffffff", activebackground="#dbeafe",
+                      cursor="hand2").pack(side="left", padx=2)
