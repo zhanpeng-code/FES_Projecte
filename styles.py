@@ -1,0 +1,6 @@
+APP_TITLE = "FES Projecte - Simulador de xarxes"
+BG = "#f1f5f9"
+PANEL = "#ffffff"
+TEXT = "#0f172a"
+MUTED = "#64748b"
+ACCENT = "#2563eb"
